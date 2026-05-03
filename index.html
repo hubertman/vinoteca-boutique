@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinoteca Boutique - Vinos Premium del Mundo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-wine-glass text-red-800 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-gray-800">Vinoteca Boutique</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-red-800 transition">Inicio</a>
+                    <a href="#vinos" class="text-gray-700 hover:text-red-800 transition">Nuestros Vinos</a>
+                    <a href="#experiencias" class="text-gray-700 hover:text-red-800 transition">Experiencias</a>
+                    <a href="#eventos" class="text-gray-700 hover:text-red-800 transition">Eventos</a>
+                    <a href="#maridajes" class="text-gray-700 hover:text-red-800 transition">Maridajes</a>
+                    <a href="#beneficios" class="text-gray-700 hover:text-red-800 transition">Beneficios</a>
+                    <button class="bg-red-800 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                        <i class="fas fa-shopping-cart mr-2"></i>Carrito (0)
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-red-800">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#inicio" class="block px-3 py-2 text-gray-700 hover:text-red-800">Inicio</a>
+                <a href="#vinos" class="block px-3 py-2 text-gray-700 hover:text-red-800">Nuestros Vinos</a>
+                <a href="#experiencias" class="block px-3 py-2 text-gray-700 hover:text-red-800">Experiencias</a>
+                <a href="#eventos" class="block px-3 py-2 text-gray-700 hover:text-red-800">Eventos</a>
+                <a href="#maridajes" class="block px-3 py-2 text-gray-700 hover:text-red-800">Maridajes</a>
+                <a href="#beneficios" class="block px-3 py-2 text-gray-700 hover:text-red-800">Beneficios</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <img src="https://images.unsplash.com/photo-1510812431407-79a38e30a0c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" 
+             alt="Vinos boutique" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+                Vinoteca Boutique
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Descubre vinos excepcionales de España, Argentina e Italia con experiencias únicas
+            </p>
+            <div class="space-x-4">
+                <button class="bg-red-800 text-white px-8 py-3 rounded-lg hover:bg-red-700 transition transform hover:scale-105">
+                    Explorar Vinos
+                </button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-gray-900 transition transform hover:scale-105">
+                    Reservar Experiencia
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine Catalog Section -->
+    <section id="vinos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Nuestra Colección de Vinos</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Selección curada de vinos boutique de las mejores regiones vitivinícolas del mundo
+                </p>
+            </div>
+
+            <!-- Country Filters -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-gray-100 rounded-lg p-1 flex space-x-2">
+                    <button class="country-filter active bg-red-800 text-white px-6 py-2 rounded-md transition" data-country="all">
+                        Todos
+                    </button>
+                    <button class="country-filter bg-white text-gray-700 px-6 py-2 rounded-md hover:bg-gray-200 transition" data-country="espana">
+                        <i class="fas fa-flag mr-2"></i>España
+                    </button>
+                    <button class="country-filter bg-white text-gray-700 px-6 py-2 rounded-md hover:bg-gray-200 transition" data-country="argentina">
+                        <i class="fas fa-flag mr-2"></i>Argentina
+                    </button>
+                    <button class="country-filter bg-white text-gray-700 px-6 py-2 rounded-md hover:bg-gray-200 transition" data-country="italia">
+                        <i class="fas fa-flag mr-2"></i>Italia
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wine Grid -->
+            <div id="wine-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Wine cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiencias" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Experiencias Únicas</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Sumérgete en el mundo del vino con nuestras experiencias exclusivas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Cata de vinos" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Catas Guiadas</h3>
+                        <p class="text-gray-600 mb-4">
+                            Descubre los secretos de la degustación con nuestros sommeliers expertos
+                        </p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>5 vinos premium</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Maridaje con quesos</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Duración: 2 horas</li>
+                        </ul>
+                        <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Reservar - $45
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1554115801-7b3fd2e46a5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Cata a ciegas" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Cata a Ciegas</h3>
+                        <p class="text-gray-600 mb-4">
+                            Desafía tu paladar y descubre vinos sin ver las etiquetas
+                        </p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>6 vinos misteriosos</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Competencia amistosa</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Premios para ganadores</li>
+                        </ul>
+                        <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Reservar - $55
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Curso de vino" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Curso Intensivo</h3>
+                        <p class="text-gray-600 mb-4">
+                            Conviértete en un experto con nuestro curso de 4 semanas
+                        </p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-2">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>8 clases teóricas</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>12 vinos para degustar</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Certificado final</li>
+                        </ul>
+                        <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Reservar - $280
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="eventos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Eventos Especiales</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Noches mágicas con vino, música y entretenimiento
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-900 to-purple-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-music text-3xl mr-3"></i>
+                        <h3 class="text-2xl font-bold">Noches de Jazz & Vino</h3>
+                    </div>
+                    <p class="mb-4">Disfruta de saxofonista en vivo mientras degustas nuestros mejores vinos</p>
+                    <div class="text-sm mb-4">
+                        <p><i class="far fa-calendar mr-2"></i>Viernes 20:00</p>
+                        <p><i class="far fa-clock mr-2"></i>3 horas de experiencia</p>
+                    </div>
+                    <button class="w-full bg-white text-purple-900 py-2 rounded-lg hover:bg-gray-100 transition font-semibold">
+                        Próximo: 15 de Mayo
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-red-900 to-red-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-microphone text-3xl mr-3"></i>
+                        <h3 class="text-2xl font-bold">Stand Up & Vino</h3>
+                    </div>
+                    <p class="mb-4">Ríe a carcajadas con los mejores comediantes mientras disfrutas vino</p>
+                    <div class="text-sm mb-4">
+                        <p><i class="far fa-calendar mr-2"></i>Sábados 21:00</p>
+                        <p><i class="far fa-clock mr-2"></i>2 horas de show</p>
+                    </div>
+                    <button class="w-full bg-white text-red-900 py-2 rounded-lg hover:bg-gray-100 transition font-semibold">
+                        Próximo: 16 de Mayo
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-glass-cheers text-3xl mr-3"></i>
+                        <h3 class="text-2xl font-bold">Fiesta de Vino</h3>
+                    </div>
+                    <p class="mb-4">Celebra con nosotros en nuestras fiestas temáticas mensuales</p>
+                    <div class="text-sm mb-4">
+                        <p><i class="far fa-calendar mr-2"></i>Último sábado del mes</p>
+                        <p><i class="far fa-clock mr-2"></i>4 horas de fiesta</p>
+                    </div>
+                    <button class="w-full bg-white text-indigo-900 py-2 rounded-lg hover:bg-gray-100 transition font-semibold">
+                        Próximo: 30 de Mayo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wine Pairing Section -->
+    <section id="maridajes" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Maridajes Exclusivos</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    La fusión perfecta entre vinos premium y la exquisita gastronomía peruana
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Maridaje peruano" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Noche Peruana</h3>
+                        <p class="text-gray-600 mb-4">
+                            Disfruta de la mejor cocina peruana maridada con vinos seleccionados
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-drumstick-bite text-red-500 text-2xl mb-2"></i>
+                                <p class="text-sm font-semibold">Lomo Saltado</p>
+                                <p class="text-xs text-gray-600">Malbec Argentino</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-fish text-blue-500 text-2xl mb-2"></i>
+                                <p class="text-sm font-semibold">Ceviche</p>
+                                <p class="text-xs text-gray-600">Sauvignon Blanc</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-pepper-hot text-orange-500 text-2xl mb-2"></i>
+                                <p class="text-sm font-semibold">Ají de Gallina</p>
+                                <p class="text-xs text-gray-600">Chardonnay</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-utensils text-green-500 text-2xl mb-2"></i>
+                                <p class="text-sm font-semibold">Tacu Tacu</p>
+                                <p class="text-xs text-gray-600">Tempranillo</p>
+                            </div>
+                        </div>
+                        <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Reservar Maridaje - $85
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1414235070258-6b9b2d1e8b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Chef y vino" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Cena con Chef</h3>
+                        <p class="text-gray-600 mb-4">
+                            Experiencia exclusiva con nuestro chef especializado en cocina peruana
+                        </p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-2">
+                            <li><i class="fas fa-star text-yellow-500 mr-2"></i>Menú degustación 7 platos</li>
+                            <li><i class="fas fa-star text-yellow-500 mr-2"></i>7 vinos maridados</li>
+                            <li><i class="fas fa-star text-yellow-500 mr-2"></i>Explicación del chef</li>
+                            <li><i class="fas fa-star text-yellow-500 mr-2"></i>Ambiente exclusivo</li>
+                        </ul>
+                        <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Reservar Experiencia - $150
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Program Section -->
+    <section id="beneficios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Club Vinoteca</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Únete a nuestro club de beneficios y disfruta de recompensas exclusivas
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="bg-red-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-crown text-red-800 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Nivel Vino</h3>
+                    <p class="text-gray-600 mb-4">5-10 compras</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>10% descuento en vinos</li>
+                        <li>Cata gratuita anual</li>
+                        <li>Invitación a eventos exclusivos</li>
+                    </ul>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gem text-purple-800 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Niel Sommelier</h3>
+                    <p class="text-gray-600 mb-4">11-25 compras</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>15% descuento en vinos</li>
+                        <li>2 catas gratuitas al año</li>
+                        <li>Prioridad en eventos</li>
+                        <li>Vino de bienvenida</li>
+                    </ul>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-yellow-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-yellow-800 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Niel Connoisseur</h3>
+                    <p class="text-gray-600 mb-4">26+ compras</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>20% descuento en vinos</li>
+                        <li>Catas ilimitadas</li>
+                        <li>Acceso VIP a todos eventos</li>
+                        <li>Servicio de sommelier personal</li>
+                        <li>Vino exclusivo mensual</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button class="bg-red-800 text-white px-8 py-3 rounded-lg hover:bg-red-700 transition transform hover:scale-105">
+                    <i class="fas fa-user-plus mr-2"></i>Únete al Club Vinoteca
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Visítanos</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-red-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-semibold">Dirección</p>
+                                <p class="text-gray-300">Calle del Vino 123, Barrio de las Bodegas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-red-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-semibold">Horario</p>
+                                <p class="text-gray-300">Lunes a Sábado: 10:00 - 22:00</p>
+                                <p class="text-gray-300">Domingos: 12:00 - 20:00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-red-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-semibold">Teléfono</p>
+                                <p class="text-gray-300">+34 900 123 456</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-red-500 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-gray-300">info@vinotecaboutique.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Contáctanos</h2>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="Nombre" class="w-full px-4 py-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <input type="email" placeholder="Email" class="w-full px-4 py-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500">
+                        <textarea placeholder="Mensaje" rows="4" class="w-full px-4 py-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                        <button type="submit" class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-wine-glass text-red-800 text-2xl mr-2"></i>
+                    <span class="font-bold text-xl">Vinoteca Boutique</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-red-500 transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="hover:text-red-500 transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="hover:text-red-500 transition"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" class="hover:text-red-500 transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div class="text-center mt-8 text-gray-400">
+                <p>&copy; 2024 Vinoteca Boutique. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center h-full">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Carrito de Compras</h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                <div class="border-t pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xl font-bold">Total:</span>
+                        <span id="cart-total" class="text-xl font-bold">$0</span>
+                    </div>
+                    <button class="w-full bg-red-800 text-white py-2 rounded-lg hover:bg-red-700 transition">
+                        Proceder al Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
